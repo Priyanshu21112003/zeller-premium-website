@@ -76,7 +76,11 @@ function buildModel(){
  modelGroup.scale.setScalar(config.scale);modelGroup.position.set(config.x,config.y,0);
 }
 async function initChandelierStudio(){
- const page=el('studio-app'),canvas=el('studio-canvas');if(!page||!canvas||studioReady)return;studioReady=true;
+ const page=el('studio-app'),canvas=el('studio-canvas');if(!page||!canvas)return;
+ if(renderer&&renderer.domElement===canvas&&studioReady)return;
+ if(renderer){renderer.setAnimationLoop(null);renderer.dispose();}
+ if(controls)controls.dispose();if(resizeObserver)resizeObserver.disconnect();
+ studioReady=true;
  const status=el('studio-status');
  try{
   if(!THREE){[THREE,{OrbitControls},{RoomEnvironment}]=await Promise.all([import('three'),import('three/addons/controls/OrbitControls.js'),import('three/addons/environments/RoomEnvironment.js')]);}
