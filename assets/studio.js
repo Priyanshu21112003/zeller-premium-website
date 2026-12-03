@@ -35,7 +35,7 @@ function candle(parent,metal,bulbMat,light,x,y,z,angle=0){
 function curveArm(parent,metal,pts,r=.022){const curve=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)));return addMesh(parent,new THREE.TubeGeometry(curve,40,r,10,false),metal);}
 function buildModel(){
  if(!THREE||!scene)return;
- if(modelGroup){scene.remove(modelGroup);modelGroup.traverse(o=>{if(o.geometry)o.geometry.dispose();});}
+ if(modelGroup){scene.remove(modelGroup);modelGroup.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>m.dispose());}});}
  modelGroup=new THREE.Group();scene.add(modelGroup);
  const metal=makeMetal(),glass=makeCrystal(),bulbMat=new THREE.MeshStandardMaterial({color:lightColors[config.temperature],emissive:lightColors[config.temperature],emissiveIntensity:2.2,roughness:.2});
  const light={color:lightColors[config.temperature],intensity:config.temperature==='warm'?1.7:1.15};
@@ -81,7 +81,7 @@ async function initChandelierStudio(){
  try{
   if(!THREE){[THREE,{OrbitControls},{RoomEnvironment}]=await Promise.all([import('three'),import('three/addons/controls/OrbitControls.js'),import('three/addons/environments/RoomEnvironment.js')]);}
   scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(34,1,.1,80);camera.position.set(0,1.1,7.3);
-  renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance',preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.8));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.22;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance',preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.8));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.22;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
   const pmrem=new THREE.PMREMGenerator(renderer);scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;
   scene.add(new THREE.HemisphereLight(0xe9e4dc,0x201c2b,1.5));
   const key=new THREE.DirectionalLight(0xffe2b2,4.2);key.position.set(-3,5,5);key.castShadow=true;scene.add(key);
