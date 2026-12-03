@@ -1,68 +1,116 @@
-(()=>{
- const $=(s,r=document)=>r.querySelector(s);
- let roomUrl=null, roomReady=false, dragging=false, offset={x:0,y:0};
- const state={style:'cascade',crystal:'clear',finish:'gold',size:38,x:50,y:53,temp:'warm'};
- const finishes={gold:['#f4d27d','#b77a22','#fff0b5'],chrome:['#f4f7fa','#788897','#dbe5ed'],bronze:['#c99a69','#75452b','#e8c69a'],black:['#77727b','#25232a','#b9b1a6']};
- const crystals={clear:['#ffffff','#a9c6d7','#f3fbff'],champagne:['#fff0c3','#b98c52','#f7dba3'],smoke:['#c4c9d5','#596174','#dfe3ec'],rose:['#ffe0e8','#ba8496','#fff1f4']};
- const labels={style:{cascade:'Crystal cascade',tiered:'Classic tiered',ring:'Modern halo',sputnik:'Sculptural sputnik'},crystal:{clear:'Clear crystal',champagne:'Champagne',smoke:'Smoked crystal',rose:'Rose crystal'},finish:{gold:'Warm gold',chrome:'Polished chrome',bronze:'Antique bronze',black:'Midnight black'},temp:{warm:'Warm white · 2700K',neutral:'Neutral · 4000K',cool:'Cool white · 5000K'}};
- function drop(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M0 -9 L-11 6 L0 32 L11 6 Z" fill="url(#crystal)" stroke="'+crystals[state.crystal][1]+'" stroke-opacity=".55" stroke-width="1.3"/><path d="M0 -8 L0 30 M-10 6 L10 6" stroke="#fff" stroke-opacity=".8" stroke-width="1.5"/><circle cy="-11" r="3" fill="url(#metal)"/></g>';}
- function arm(d){return '<path d="'+d+'" fill="none" stroke="url(#metal)" stroke-width="9" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/>';}
- function bulb(x,y){var col=state.temp==='warm'?'#ffe2a0':state.temp==='neutral'?'#f5f6ed':'#dcecff';return '<g transform="translate('+x+' '+y+')"><path d="M-11 0 Q-12 -18 0 -19 Q12 -18 11 0Z" fill="'+col+'"/><path d="M-7 3 H7" stroke="url(#metal)" stroke-width="5"/></g>';}
- function svgMarkup(){
-  var m=finishes[state.finish],c=crystals[state.crystal],d='';
-  var defs='<defs><linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+m[2]+'"/><stop offset=".42" stop-color="'+m[0]+'"/><stop offset="1" stop-color="'+m[1]+'"/></linearGradient><linearGradient id="crystal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+c[0]+'" stop-opacity=".96"/><stop offset=".5" stop-color="'+c[1]+'" stop-opacity=".62"/><stop offset="1" stop-color="'+c[2]+'" stop-opacity=".9"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="8"/></filter></defs>';
-  if(state.style==='cascade'){
-   d+=arm('M240 168 C165 158 128 198 92 235 M240 168 C315 158 352 198 388 235 M240 182 C175 205 166 255 142 298 M240 182 C305 205 314 255 338 298');
-   d+='<ellipse cx="240" cy="215" rx="122" ry="39" fill="none" stroke="url(#metal)" stroke-width="8"/>';
-   for(var i=0;i<15;i++){var x=102+i*19,y=240+Math.sin(i/14*Math.PI)*55;d+=drop(x,y,.8+(i%3)*.08);}
-   for(var j=0;j<13;j++)d+=drop(135+j*17.5,306+(j%2)*18,.78);
-   for(var k=0;k<9;k++)d+=drop(168+k*18,371+(k%2)*13,.72);
-   [[92,224],[388,224],[142,287],[338,287]].forEach(function(p){d+=bulb(p[0],p[1]);});
-  }else if(state.style==='tiered'){
-   d+='<ellipse cx="240" cy="215" rx="148" ry="30" fill="none" stroke="url(#metal)" stroke-width="8"/><ellipse cx="240" cy="300" rx="118" ry="25" fill="none" stroke="url(#metal)" stroke-width="8"/><ellipse cx="240" cy="378" rx="82" ry="19" fill="none" stroke="url(#metal)" stroke-width="7"/>';
-   for(var a=0;a<18;a++){var t=a*Math.PI*2/18;d+=drop(240+148*Math.cos(t),220+30*Math.sin(t),.78);}
-   for(var b=0;b<15;b++){var u=b*Math.PI*2/15;d+=drop(240+118*Math.cos(u),305+25*Math.sin(u),.75);}
-   for(var q=0;q<11;q++){var v=q*Math.PI*2/11;d+=drop(240+82*Math.cos(v),382+19*Math.sin(v),.72);}
-   for(var z=0;z<8;z++){var w=z*Math.PI/4;d+=bulb(240+112*Math.cos(w),196+22*Math.sin(w));}
-  }else if(state.style==='ring'){
-   d+='<ellipse cx="240" cy="248" rx="154" ry="35" fill="none" stroke="url(#metal)" stroke-width="13"/><ellipse cx="240" cy="342" rx="112" ry="26" fill="none" stroke="url(#metal)" stroke-width="10"/>';
-   for(var r=0;r<22;r++){var aa=r*Math.PI*2/22,xx=240+154*Math.cos(aa),yy=248+35*Math.sin(aa);d+='<path d="M'+xx+' '+(yy+2)+' v34" stroke="url(#metal)" stroke-width="2"/>'+drop(xx,yy+43,.65);}
-   for(var s=0;s<15;s++){var ab=s*Math.PI*2/15;d+=drop(240+112*Math.cos(ab),342+26*Math.sin(ab)+36,.7);}
-   for(var n=0;n<8;n++){var ac=n*Math.PI/4;d+=bulb(240+128*Math.cos(ac),208+29*Math.sin(ac));}
-  }else{
-   d+='<circle cx="240" cy="252" r="34" fill="url(#metal)"/>';
-   for(var h=0;h<12;h++){var ad=h*Math.PI*2/12,x1=240+28*Math.cos(ad),y1=252+28*Math.sin(ad),x2=240+152*Math.cos(ad),y2=252+152*Math.sin(ad);d+='<path d="M'+x1+' '+y1+' L'+x2+' '+y2+'" stroke="url(#metal)" stroke-width="7" stroke-linecap="round"/><circle cx="'+x2+'" cy="'+y2+'" r="12" fill="url(#metal)"/>'+drop(x2,y2+15,.72);}
-   d+='<circle cx="240" cy="252" r="15" fill="url(#crystal)" stroke="#fff" stroke-opacity=".65"/>';
+const THREE_VERSION='0.187.0';
+let THREE, OrbitControls, RoomEnvironment;
+let renderer,scene,camera,controls,rootGroup,modelGroup,roomObjectUrl=null,resizeObserver,studioReady=false;
+const config={model:'cascata',metal:'gold',crystal:'clear',temperature:'warm',scale:1,x:0,y:0};
+const metalColors={gold:0xc79a55,chrome:0xc8d1d8,bronze:0x8a5738,black:0x303039};
+const crystalColors={clear:0xdcecf6,champagne:0xf1d7a7,smoke:0x9ca8b9,rose:0xe9c0cf};
+const lightColors={warm:0xffc16c,neutral:0xfff0d0,cool:0xdce9ff};
+const models={cascata:{name:'Cascata',eyebrow:'THE CRYSTAL CASCADE',desc:'A luminous, tiered composition of cut crystal and hand-finished metal.'},regency:{name:'Regency',eyebrow:'THE HERITAGE CHANDELIER',desc:'A classic sculptural silhouette with candle lights, sweeping arms and crystal drops.'},halo:{name:'Halo',eyebrow:'THE CONTEMPORARY RING',desc:'An architectural double-ring statement with suspended crystal prisms.'},botanica:{name:'Botanica',eyebrow:'THE BOTANICAL FORM',desc:'A branching, nature-inspired composition with crystalline glass leaves.'}};
+function el(id){return document.getElementById(id)}
+function makeMetal(){return new THREE.MeshPhysicalMaterial({color:metalColors[config.metal],metalness:.96,roughness:.2,clearcoat:1,clearcoatRoughness:.12,envMapIntensity:2.1});}
+function makeCrystal(){return new THREE.MeshPhysicalMaterial({color:crystalColors[config.crystal],metalness:0,roughness:.045,transmission:.92,thickness:.9,ior:1.52,clearcoat:1,clearcoatRoughness:.025,transparent:true,opacity:.97,envMapIntensity:2.8,side:THREE.DoubleSide});}
+function addMesh(parent,geo,mat,pos,rot){const mesh=new THREE.Mesh(geo,mat);if(pos)mesh.position.set(pos[0],pos[1],pos[2]);if(rot)mesh.rotation.set(rot[0],rot[1],rot[2]);mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh;}
+function rod(parent,a,b,mat,r=.018){const v1=new THREE.Vector3(...a),v2=new THREE.Vector3(...b),d=new THREE.Vector3().subVectors(v2,v1);const mesh=addMesh(parent,new THREE.CylinderGeometry(r,r,d.length(),12),mat,[(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2]);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());return mesh;}
+function ring(parent,r,y,mat,tube=.024){return addMesh(parent,new THREE.TorusGeometry(r,tube,14,100),mat,[0,y,0],[Math.PI/2,0,0]);}
+function crystalDrop(parent,metal,glass,x,y,z,s=1,turn=0){
+ const points=[new THREE.Vector2(0,0),new THREE.Vector2(.035,.045),new THREE.Vector2(.085,.13),new THREE.Vector2(.105,.21),new THREE.Vector2(.08,.29),new THREE.Vector2(.035,.36),new THREE.Vector2(0,.39)];
+ const drop=addMesh(parent,new THREE.LatheGeometry(points,8),glass,[x,y,z],[0,turn,0]);drop.scale.setScalar(s);
+ const cap=addMesh(parent,new THREE.SphereGeometry(.034*s,10,8),metal,[x,y+.39*s,z]);
+ return drop;
+}
+function crystalPrism(parent,metal,glass,x,y,z,s=1,angle=0){
+ rod(parent,[x,y+.11*s,z],[x,y+.25*s,z],metal,.012*s);
+ addMesh(parent,new THREE.CylinderGeometry(.006*s,.105*s,.42*s,6,1,false),glass,[x,y-.03*s,z],[0,angle,0]);
+ addMesh(parent,new THREE.OctahedronGeometry(.105*s,0),glass,[x,y-.29*s,z],[0,angle,0]);
+}
+function candle(parent,metal,bulbMat,light,x,y,z,angle=0){
+ const g=new THREE.Group();g.position.set(x,y,z);g.rotation.z=angle;parent.add(g);
+ addMesh(g,new THREE.CylinderGeometry(.028,.036,.18,12),metal,[0,.11,0]);
+ addMesh(g,new THREE.CylinderGeometry(.07,.065,.045,16),metal,[0,.015,0]);
+ addMesh(g,new THREE.CylinderGeometry(.013,.013,.20,8),metal,[0,.24,0]);
+ addMesh(g,new THREE.SphereGeometry(.055,16,12),bulbMat,[0,.36,0]);
+ const lamp=new THREE.PointLight(light.color,light.intensity,2.4,2);lamp.position.set(0,.37,0);g.add(lamp);
+ return g;
+}
+function curveArm(parent,metal,pts,r=.022){const curve=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)));return addMesh(parent,new THREE.TubeGeometry(curve,40,r,10,false),metal);}
+function buildModel(){
+ if(!THREE||!scene)return;
+ if(modelGroup){scene.remove(modelGroup);modelGroup.traverse(o=>{if(o.geometry)o.geometry.dispose();});}
+ modelGroup=new THREE.Group();scene.add(modelGroup);
+ const metal=makeMetal(),glass=makeCrystal(),bulbMat=new THREE.MeshStandardMaterial({color:lightColors[config.temperature],emissive:lightColors[config.temperature],emissiveIntensity:2.2,roughness:.2});
+ const light={color:lightColors[config.temperature],intensity:config.temperature==='warm'?1.7:1.15};
+ const top=addMesh(modelGroup,new THREE.CylinderGeometry(.20,.24,.09,48),metal,[0,2.02,0]);
+ addMesh(modelGroup,new THREE.CylinderGeometry(.095,.095,.42,24),metal,[0,1.78,0]);
+ addMesh(modelGroup,new THREE.CylinderGeometry(.055,.055,.32,20),metal,[0,1.48,0]);
+ addMesh(modelGroup,new THREE.SphereGeometry(.10,24,16),metal,[0,1.28,0]);
+ if(config.model==='cascata'){
+  const tiers=[{r:1.08,y:.72,n:28,s:.72},{r:.84,y:.18,n:24,s:.68},{r:.59,y:-.34,n:18,s:.62}];
+  tiers.forEach((t,idx)=>{ring(modelGroup,t.r,t.y,metal,.035);for(let i=0;i<t.n;i++){const a=i/t.n*Math.PI*2,x=Math.cos(a)*t.r,z=Math.sin(a)*t.r;rod(modelGroup,[0,1.25-idx*.12,0],[x,t.y+.05,z],metal,.012);crystalDrop(modelGroup,metal,glass,x,t.y-.02,z,t.s,a);} });
+  [0,1,2].forEach(i=>{const a=i*Math.PI*2/3;rod(modelGroup,[0,1.25,0],[Math.cos(a)*.32,.93,Math.sin(a)*.32],metal,.022);});
+  for(let i=0;i<8;i++){const a=i*Math.PI/4;candle(modelGroup,metal,bulbMat,light,Math.cos(a)*.78,.80,Math.sin(a)*.78,-Math.cos(a)*.12);}
+ }else if(config.model==='regency'){
+  ring(modelGroup,1.02,.55,metal,.042);ring(modelGroup,.58,.05,metal,.032);
+  for(let i=0;i<10;i++){const a=i/10*Math.PI*2,x=Math.cos(a),z=Math.sin(a);
+   curveArm(modelGroup,metal,[[0,.78,0],[x*.36,.9,z*.36],[x*.78,.72,z*.78],[x*1.05,.62,z*1.05]],.028);
+   candle(modelGroup,metal,bulbMat,light,x*.98,.58,z*.98,-x*.18);
+   crystalDrop(modelGroup,metal,glass,x*1.05,.35,z*1.05,.72,a);
+   crystalDrop(modelGroup,metal,glass,x*.68,.28,z*.68,.55,a);
   }
-  var glow=state.temp==='warm'?'#ffd98a':'#d9e7ff';
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="560" viewBox="0 0 480 560">'+defs+'<g opacity=".2" filter="url(#glow)" fill="'+glow+'"><ellipse cx="240" cy="310" rx="120" ry="150"/></g><path d="M240 0 V118" stroke="url(#metal)" stroke-width="8"/><path d="M212 12 Q240 0 268 12 L260 31 H220Z" fill="url(#metal)"/><path d="M240 118 V162" stroke="url(#metal)" stroke-width="7"/><path d="M202 162 Q240 138 278 162 L268 184 H212Z" fill="url(#metal)"/>'+d+'<path d="M218 150 Q240 132 262 150" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="2"/></svg>';
+  for(let i=0;i<16;i++){const a=i/16*Math.PI*2;crystalDrop(modelGroup,metal,glass,Math.cos(a)*.55,-.20,Math.sin(a)*.55,.64,a);}
+  for(let i=0;i<6;i++){const a=i/6*Math.PI*2;crystalPrism(modelGroup,metal,glass,Math.cos(a)*.34,-.30,Math.sin(a)*.34,.65,a);}
+ }else if(config.model==='halo'){
+  ring(modelGroup,1.16,.76,metal,.045);ring(modelGroup,.78,.25,metal,.035);ring(modelGroup,.36,-.20,metal,.024);
+  for(let i=0;i<36;i++){const a=i/36*Math.PI*2,x=Math.cos(a),z=Math.sin(a);rod(modelGroup,[x*1.16,.76,z*1.16],[x*.78,.25,z*.78],metal,.009);crystalPrism(modelGroup,metal,glass,x*1.16,.70,z*1.16,.62,a);}
+  for(let i=0;i<20;i++){const a=i/20*Math.PI*2;crystalPrism(modelGroup,metal,glass,Math.cos(a)*.78,.18,Math.sin(a)*.78,.52,a);}
+  for(let i=0;i<8;i++){const a=i/8*Math.PI*2;candle(modelGroup,metal,bulbMat,light,Math.cos(a)*.60,.78,Math.sin(a)*.60,0);}
+ }else{
+  ring(modelGroup,.33,.62,metal,.038);
+  for(let i=0;i<12;i++){const a=i/12*Math.PI*2,x=Math.cos(a),z=Math.sin(a),end=[x*1.42,.55+Math.sin(a*2)*.18,z*1.42];
+   curveArm(modelGroup,metal,[[0,.72,0],[x*.48,.96,z*.48],[x*.92,.78,z*.92],end],.024);
+   const leaf=addMesh(modelGroup,new THREE.SphereGeometry(.16,20,12),glass,end,[0,0,a]);leaf.scale.set(.85,.25,1.9);
+   const tip=[end[0]*1.10,end[1]-.18,end[2]*1.10];crystalDrop(modelGroup,metal,glass,tip[0],tip[1],tip[2],.58,a);
+   if(i%2===0)candle(modelGroup,metal,bulbMat,light,x*.9,.75,z*.9,0);
+  }
+  for(let i=0;i<8;i++){const a=i/8*Math.PI*2;crystalPrism(modelGroup,metal,glass,Math.cos(a)*.34,.18,Math.sin(a)*.34,.55,a);}
  }
- function svgUrl(){return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svgMarkup());}
- function refresh(){var lamp=$('#studio-lamp');if(!lamp)return;lamp.src=svgUrl();lamp.style.width=state.size+'%';lamp.style.left=state.x+'%';lamp.style.top=state.y+'%';['style','crystal','finish','temp'].forEach(function(k){var el=$('#studio-'+k+'-value');if(el)el.textContent=labels[k][state[k]];});var sz=$('#studio-size-value');if(sz)sz.textContent=state.size+'%';}
- function initStudio(){
-  var root=$('#studio-app');if(!root||root.dataset.ready==='1')return;root.dataset.ready='1';
-  var file=$('#studio-upload'),dropzone=$('#studio-drop'),room=$('#studio-room'),placeholder=$('#studio-placeholder'),lamp=$('#studio-lamp'),stage=$('#studio-stage');
-  function loadRoom(fileObj){if(!fileObj||!fileObj.type.startsWith('image/'))return;if(fileObj.size>18*1024*1024){alert('Please use a room photo smaller than 18 MB.');return;}if(roomUrl)URL.revokeObjectURL(roomUrl);roomUrl=URL.createObjectURL(fileObj);room.onload=function(){roomReady=true;room.hidden=false;placeholder.hidden=true;lamp.hidden=false;refresh();};room.onerror=function(){roomReady=false;room.hidden=true;placeholder.hidden=false;lamp.hidden=true;};room.src=roomUrl;}
-  file.addEventListener('change',function(){loadRoom(file.files&&file.files[0]);});
-  ['dragenter','dragover'].forEach(function(e){dropzone.addEventListener(e,function(ev){ev.preventDefault();dropzone.classList.add('is-over');});});
-  ['dragleave','drop'].forEach(function(e){dropzone.addEventListener(e,function(ev){ev.preventDefault();dropzone.classList.remove('is-over');});});
-  dropzone.addEventListener('drop',function(ev){var f=ev.dataTransfer.files&&ev.dataTransfer.files[0];if(f)loadRoom(f);});
-  [['style','studio-style'],['crystal','studio-crystal'],['finish','studio-finish'],['temp','studio-temp']].forEach(function(pair){$('#'+pair[1]).addEventListener('change',function(ev){state[pair[0]]=ev.target.value;refresh();});});
-  $('#studio-size').addEventListener('input',function(ev){state.size=+ev.target.value;refresh();});
-  $('#studio-reset').addEventListener('click',function(){Object.assign(state,{style:'cascade',crystal:'clear',finish:'gold',size:38,x:50,y:53,temp:'warm'});$('#studio-style').value=state.style;$('#studio-crystal').value=state.crystal;$('#studio-finish').value=state.finish;$('#studio-temp').value=state.temp;$('#studio-size').value=state.size;refresh();});
-  lamp.addEventListener('pointerdown',function(ev){if(!roomReady)return;dragging=true;var r=stage.getBoundingClientRect();offset.x=ev.clientX-r.left-state.x/100*r.width;offset.y=ev.clientY-r.top-state.y/100*r.height;lamp.setPointerCapture(ev.pointerId);});
-  lamp.addEventListener('pointermove',function(ev){if(!dragging)return;var r=stage.getBoundingClientRect();state.x=Math.max(12,Math.min(88,(ev.clientX-r.left-offset.x)/r.width*100));state.y=Math.max(12,Math.min(88,(ev.clientY-r.top-offset.y)/r.height*100));refresh();});
-  ['pointerup','pointercancel','lostpointercapture'].forEach(function(e){lamp.addEventListener(e,function(){dragging=false;});});
-  $('#studio-download').addEventListener('click',function(){
-   if(!roomReady){alert('Upload a room photo first.');return;}var img=new Image();img.onload=function(){
-    var box=stage.getBoundingClientRect(),scale=Math.min(1,2600/Math.max(img.naturalWidth,img.naturalHeight)),w=Math.round(img.naturalWidth*scale),h=Math.round(img.naturalHeight*scale),canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
-    var ctx=canvas.getContext('2d'),cover=Math.max(w/img.naturalWidth,h/img.naturalHeight),dw=img.naturalWidth*cover,dh=img.naturalHeight*cover;ctx.drawImage(img,(w-dw)/2,(h-dh)/2,dw,dh);
-    var overlay=new Image(),svgW=box.width*state.size/100*(w/box.width),svgH=svgW*560/480,cx=state.x/100*w,cy=state.y/100*h;overlay.onload=function(){ctx.drawImage(overlay,cx-svgW/2,cy-svgH/2,svgW,svgH);var a=document.createElement('a');a.download='zeller-chandelier-visualisation.png';a.href=canvas.toDataURL('image/png');a.click();};overlay.src=svgUrl();
-   };img.src=roomUrl;
-  });
-  $('#studio-request').addEventListener('click',function(){if(!roomReady){alert('Upload a room photo before requesting this design.');return;}var summary=[labels.style[state.style],labels.crystal[state.crystal],labels.finish[state.finish],labels.temp[state.temp],'Scale '+state.size+'%'].join(' · ');if(typeof window.enq==='function')window.enq('Chandelier Studio: '+summary);});
-  refresh();
- }
- window.initStudio=initStudio;
- if(location.hash==='#studio')initStudio();
-})();
+ modelGroup.scale.setScalar(config.scale);modelGroup.position.set(config.x,config.y,0);
+}
+async function initChandelierStudio(){
+ const page=el('studio-app'),canvas=el('studio-canvas');if(!page||!canvas||studioReady)return;studioReady=true;
+ const status=el('studio-status');
+ try{
+  if(!THREE){[THREE,{OrbitControls},{RoomEnvironment}]=await Promise.all([import('three'),import('three/addons/controls/OrbitControls.js'),import('three/addons/environments/RoomEnvironment.js')]);}
+  scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(34,1,.1,80);camera.position.set(0,1.1,7.3);
+  renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance',preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.8));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.22;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  const pmrem=new THREE.PMREMGenerator(renderer);scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;
+  scene.add(new THREE.HemisphereLight(0xe9e4dc,0x201c2b,1.5));
+  const key=new THREE.DirectionalLight(0xffe2b2,4.2);key.position.set(-3,5,5);key.castShadow=true;scene.add(key);
+  const fill=new THREE.DirectionalLight(0xcbdcff,2.1);fill.position.set(4,2,-3);scene.add(fill);
+  const rim=new THREE.PointLight(0xffc77e,110,8,2);rim.position.set(0,1.2,-2.4);scene.add(rim);
+  const ground=new THREE.Mesh(new THREE.CircleGeometry(2.3,64),new THREE.ShadowMaterial({opacity:.15}));ground.rotation.x=-Math.PI/2;ground.position.y=-1.35;ground.receiveShadow=true;scene.add(ground);
+  controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.055;controls.minDistance=4.3;controls.maxDistance=10;controls.maxPolarAngle=Math.PI*.86;controls.autoRotate=true;controls.autoRotateSpeed=.62;
+  buildModel();
+  const resize=()=>{const r=canvas.parentElement.getBoundingClientRect();renderer.setSize(Math.max(1,r.width),Math.max(1,r.height),false);camera.aspect=Math.max(1,r.width)/Math.max(1,r.height);camera.updateProjectionMatrix();};
+  resize();resizeObserver=new ResizeObserver(resize);resizeObserver.observe(canvas.parentElement);
+  renderer.setAnimationLoop(()=>{if(controls)controls.update();renderer.render(scene,camera);});
+  if(status)status.textContent='INTERACTIVE 3D · DRAG TO ROTATE';
+  bindStudioControls();
+ }catch(err){console.error('ZELLER Studio 3D could not initialize',err);if(status)status.textContent='3D PREVIEW UNAVAILABLE IN THIS BROWSER';el('studio-fallback').hidden=false;}
+}
+function updateModel(){if(!modelGroup)return;buildModel();}
+function bindStudioControls(){
+ document.querySelectorAll('[data-model]').forEach(btn=>btn.addEventListener('click',()=>{config.model=btn.dataset.model;document.querySelectorAll('[data-model]').forEach(b=>b.classList.toggle('active',b===btn));el('studio-model-name').textContent=models[config.model].name;el('studio-model-desc').textContent=models[config.model].desc;el('studio-model-eyebrow').textContent=models[config.model].eyebrow;updateModel();}));
+ document.querySelectorAll('[data-metal]').forEach(btn=>btn.addEventListener('click',()=>{config.metal=btn.dataset.metal;document.querySelectorAll('[data-metal]').forEach(b=>b.classList.toggle('active',b===btn));updateModel();}));
+ document.querySelectorAll('[data-crystal]').forEach(btn=>btn.addEventListener('click',()=>{config.crystal=btn.dataset.crystal;document.querySelectorAll('[data-crystal]').forEach(b=>b.classList.toggle('active',b===btn));updateModel();}));
+ el('studio-temperature').addEventListener('change',e=>{config.temperature=e.target.value;updateModel();});
+ el('studio-scale').addEventListener('input',e=>{config.scale=+e.target.value/100;el('studio-scale-value').textContent=e.target.value+'%';if(modelGroup)modelGroup.scale.setScalar(config.scale);});
+ el('studio-position-x').addEventListener('input',e=>{config.x=(+e.target.value-50)/45*1.4;if(modelGroup)modelGroup.position.x=config.x;});
+ el('studio-position-y').addEventListener('input',e=>{config.y=(50-+e.target.value)/50*1.3;if(modelGroup)modelGroup.position.y=config.y;});
+ el('studio-room-upload').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(!file.type.startsWith('image/')){alert('Choose a JPG, PNG or WEBP room photo.');return;}if(roomObjectUrl)URL.revokeObjectURL(roomObjectUrl);roomObjectUrl=URL.createObjectURL(file);const room=el('studio-room-photo');room.onload=()=>{room.hidden=false;el('studio-scene').classList.add('room-mode');};room.onerror=()=>{room.hidden=true;};room.src=roomObjectUrl;});
+ el('studio-clear-room').addEventListener('click',()=>{if(roomObjectUrl)URL.revokeObjectURL(roomObjectUrl);roomObjectUrl=null;el('studio-room-photo').hidden=true;el('studio-room-upload').value='';el('studio-scene').classList.remove('room-mode');config.x=0;config.y=0;config.scale=1;el('studio-position-x').value=50;el('studio-position-y').value=50;el('studio-scale').value=100;el('studio-scale-value').textContent='100%';if(modelGroup){modelGroup.position.set(0,0,0);modelGroup.scale.setScalar(1);}});
+ el('studio-reset-camera').addEventListener('click',()=>{camera.position.set(0,1.1,7.3);controls.target.set(0,.25,0);controls.update();config.x=0;config.y=0;config.scale=1;el('studio-position-x').value=50;el('studio-position-y').value=50;el('studio-scale').value=100;el('studio-scale-value').textContent='100%';if(modelGroup){modelGroup.position.set(0,0,0);modelGroup.scale.setScalar(1);}});
+ el('studio-download').addEventListener('click',()=>{try{const canvasOut=document.createElement('canvas');canvasOut.width=renderer.domElement.width;canvasOut.height=renderer.domElement.height;const ctx=canvasOut.getContext('2d');ctx.fillStyle='#171421';ctx.fillRect(0,0,canvasOut.width,canvasOut.height);const room=el('studio-room-photo');if(!room.hidden)ctx.drawImage(room,0,0,canvasOut.width,canvasOut.height);ctx.drawImage(renderer.domElement,0,0);const a=document.createElement('a');a.download='zeller-3d-chandelier-preview.png';a.href=canvasOut.toDataURL('image/png');a.click();}catch(err){alert('The preview could not be exported. Please try again.');}});
+ el('studio-request').addEventListener('click',()=>{const summary=[models[config.model].name,'Metal: '+config.metal,'Crystal: '+config.crystal,'Light: '+config.temperature,'Scale: '+Math.round(config.scale*100)+'%'].join(' · ');if(typeof window.enq==='function')window.enq('Chandelier Studio — '+summary);});
+}
+window.initChandelierStudio=initChandelierStudio;
+if(location.hash==='#studio')initChandelierStudio();
