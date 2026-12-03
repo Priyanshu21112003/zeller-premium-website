@@ -117,4 +117,5 @@ function bindStudioControls(){
  el('studio-request').addEventListener('click',()=>{const summary=[models[config.model].name,'Metal: '+config.metal,'Crystal: '+config.crystal,'Light: '+config.temperature,'Scale: '+Math.round(config.scale*100)+'%'].join(' · ');if(typeof window.enq==='function')window.enq('Chandelier Studio — '+summary);});
 }
 window.initChandelierStudio=initChandelierStudio;
+window.addEventListener('hashchange',()=>{if(location.hash!=='#studio'&&renderer)renderer.setAnimationLoop(null);});
 if(location.hash==='#studio')initChandelierStudio();
