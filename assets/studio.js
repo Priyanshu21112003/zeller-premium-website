@@ -182,7 +182,8 @@ function studioApplyAppearance() {
     gold: 'Gold', chrome: 'Polished chrome', bronze: 'Antique bronze', black: 'Midnight black'
   };
   const crystalLabels = { clear: 'Clear crystal', champagne: 'Champagne crystal', smoke: 'Smoked crystal', rose: 'Rose crystal' };
-  studioEl('studio-finish-value').textContent = labels[zellerStudioState.finish];
+  const finishValue = studioEl('studio-finish-value');
+  if (finishValue) finishValue.textContent = labels[zellerStudioState.finish];
   const crystalValue = studioEl('studio-crystal-value');
   if (crystalValue) crystalValue.textContent = crystalLabels[zellerStudioState.crystal];
   studioApplyPlacement();
