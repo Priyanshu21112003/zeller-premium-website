@@ -177,6 +177,59 @@ section .section-intro{display:flex;justify-content:space-between;align-items:en
  linear-gradient(90deg,rgba(23,18,43,.97) 0%,rgba(23,18,43,.91) 30%,rgba(23,18,43,.62) 58%,rgba(23,18,43,.12) 100%),
  linear-gradient(0deg,rgba(23,18,43,.56),transparent 55%)}
 .film .film-copy{position:relative;z-index:2}
+
+/* Chandelier Studio configurator */
+.studio-page{background:#17122b;color:#E3DBD0;padding:clamp(88px,10vw,140px) 0 100px;min-height:100vh}
+.studio-shell{width:min(1440px,92%);margin:auto}
+.studio-intro{max-width:760px;margin:0 0 48px}
+.studio-intro .ey{color:#E0A43C}
+.studio-intro h1{font-size:clamp(2.8rem,6.5vw,5.6rem);margin:16px 0 18px}
+.studio-intro h1 em{font-style:normal;color:#CE7D3C}
+.studio-intro p{max-width:620px;color:rgba(227,219,208,.76)}
+.studio-layout{display:grid;grid-template-columns:minmax(290px,.78fr) minmax(0,1.22fr);gap:26px;align-items:start}
+.studio-panel,.studio-preview-panel{background:#211b38;border:1px solid rgba(227,219,208,.16);padding:clamp(20px,3vw,34px)}
+.studio-panel{display:grid;gap:26px}
+.studio-step{border-bottom:1px solid rgba(227,219,208,.16);padding-bottom:16px}
+.studio-step small{font-size:10px;letter-spacing:.28em;color:#CE7D3C}
+.studio-step h2{font-size:1.65rem;margin-top:7px}
+.studio-drop{display:flex;min-height:150px;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:22px;border:1px dashed rgba(227,219,208,.4);background:rgba(255,255,255,.025);cursor:pointer;transition:.25s}
+.studio-drop:hover,.studio-drop.is-over{border-color:#CE7D3C;background:rgba(206,125,60,.09)}
+.studio-drop input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.studio-drop svg{width:26px;height:26px;color:#E0A43C;margin-bottom:4px}
+.studio-drop strong{font-weight:400;letter-spacing:.05em}
+.studio-drop span{font-size:11px;color:rgba(227,219,208,.6)}
+.studio-field{display:grid;gap:8px}
+.studio-field label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(227,219,208,.7)}
+.studio-field select{width:100%;padding:13px 14px;background:#17122b;border:1px solid rgba(227,219,208,.2);color:#E3DBD0;font:inherit;font-size:13px;border-radius:0}
+.studio-field select:focus,.studio-field input:focus{outline:1px solid #CE7D3C;outline-offset:2px}
+.studio-range-row{display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.studio-range-row output{color:#E0A43C}
+.studio-field input[type=range]{width:100%;accent-color:#CE7D3C}
+.studio-control-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.studio-microcopy{font-size:11px;line-height:1.6;color:rgba(227,219,208,.53)}
+.studio-preview-panel{position:sticky;top:100px}
+.studio-preview-top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:18px}
+.studio-preview-top small{font-size:10px;letter-spacing:.24em;color:#CE7D3C}
+.studio-preview-top span{font-size:11px;color:rgba(227,219,208,.58)}
+.studio-stage{position:relative;overflow:hidden;aspect-ratio:4/3;background:radial-gradient(ellipse at 50% 10%,#4b405f 0,#29233e 44%,#17122b 100%);border:1px solid rgba(227,219,208,.18);isolation:isolate}
+.studio-room{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.studio-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px;background:linear-gradient(135deg,rgba(255,255,255,.035),transparent)}
+.studio-placeholder .studio-placeholder-mark{font-family:var(--d);font-size:clamp(2.2rem,5vw,4rem);letter-spacing:.12em;color:rgba(227,219,208,.65)}
+.studio-placeholder p{max-width:340px;font-size:12px;color:rgba(227,219,208,.55);margin-top:14px}
+.studio-lamp{position:absolute;z-index:2;transform:translate(-50%,-50%);height:auto;max-width:none;cursor:grab;touch-action:none;user-select:none;-webkit-user-drag:none}
+.studio-lamp:active{cursor:grabbing}
+.studio-photo-note{position:absolute;z-index:3;left:15px;bottom:13px;font-size:9px;letter-spacing:.2em;color:rgba(255,255,255,.75);text-shadow:0 1px 4px #000;pointer-events:none}
+.studio-preview-caption{display:flex;justify-content:space-between;gap:15px;margin:13px 0 22px;font-size:10px;color:rgba(227,219,208,.58)}
+.studio-actions{display:flex;flex-wrap:wrap;gap:12px}
+.studio-actions button{cursor:pointer}
+.studio-action{min-height:48px;padding:0 20px;border:1px solid rgba(227,219,208,.48);background:transparent;color:#E3DBD0;font:inherit;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+.studio-action.primary{background:#CE7D3C;border-color:#CE7D3C;color:white}
+.studio-action:hover{filter:brightness(1.12)}
+.studio-privacy{font-size:10px;color:rgba(227,219,208,.48);line-height:1.6;margin-top:17px}
+.studio-divider{height:1px;background:rgba(227,219,208,.14)}
+@media(max-width:900px){.studio-layout{grid-template-columns:1fr}.studio-preview-panel{position:relative;top:auto;grid-row:1}}
+@media(max-width:560px){.studio-page{padding-top:100px}.studio-control-grid{grid-template-columns:1fr}.studio-preview-panel{padding:14px}.studio-panel{padding:18px}.studio-preview-top{align-items:flex-start;flex-direction:column}.studio-actions{display:grid}.studio-action{width:100%}}
+
 </style><link rel="preconnect" href="https://videos.pexels.com" crossorigin>
 <link rel="preload" as="image" href="assets/hero.jpg" fetchpriority="high">
 </head><body>
@@ -222,6 +275,7 @@ const head=(e,t,k,s='')=>`<div class="ph"><div class="bg" data-px><img class="vi
 const fm=(p='')=>`<form onsubmit="sub(event)"><input required placeholder="Full name"><input required type="email" placeholder="Email"><input placeholder="Phone / WhatsApp"><select><option>Residence</option><option>Hotel / hospitality</option><option>Restaurant / commercial</option><option>Gift / occasion</option></select><input placeholder="Piece of interest" value="${p}"><textarea rows="3" placeholder="Room size, ceiling height, timeline"></textarea><button class="btn fill" style="margin-top:12px">Send enquiry</button></form>`;
 const soc=`<div class="soc"><div class="im" style="--im:var(--cover)"><i></i></div><div style="background:var(--pur);color:var(--ivory)">Superior quality,<br>clarity &amp; purity</div><div class="im" style="--im:var(--prism)"><i></i></div><div style="background:var(--org);color:#fff">${STAR()}</div><div style="background:var(--sage);color:var(--pur)">Make us a part of your special moments</div><div class="im" style="--im:var(--flowers)"><i></i></div><div style="background:var(--lav);color:var(--deep)">celebRATE<br>you</div><div class="im" style="--im:var(--hand)"><i></i></div></div>`;
 const R={
+studio:()=>`<section class="studio-page" id="studio-app"><div class="studio-shell"><div class="studio-intro"><span class="ey">THE ZELLER ATELIER · DESIGN STUDIO</span><h1>See your chandelier <em>in your space.</em></h1><p>Upload a photograph of your room, explore chandelier styles and finishes, then position and scale a design to create your own visual concept.</p></div><div class="studio-layout"><aside class="studio-panel"><div class="studio-step"><small>01 / YOUR SPACE</small><h2>Start with your room</h2></div><label class="studio-drop" id="studio-drop" for="studio-upload"><input id="studio-upload" type="file" accept="image/jpeg,image/png,image/webp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 16V3m0 0L7 8m5-5 5 5M4 15v5h16v-5"/></svg><strong>Upload a room photograph</strong><span>Drop an image here or browse · JPG, PNG or WEBP · Max 18 MB</span></label><p class="studio-microcopy">A clear photograph showing the ceiling and the area where you would like the chandelier to hang gives the best preview.</p><div class="studio-divider"></div><div class="studio-step"><small>02 / YOUR CHANDELIER</small><h2>Choose your design</h2></div><div class="studio-field"><label for="studio-style">Chandelier style</label><select id="studio-style"><option value="cascade">Crystal cascade</option><option value="tiered">Classic tiered</option><option value="ring">Modern halo</option><option value="sputnik">Sculptural sputnik</option></select></div><div class="studio-control-grid"><div class="studio-field"><label for="studio-crystal">Crystal colour</label><select id="studio-crystal"><option value="clear">Clear crystal</option><option value="champagne">Champagne</option><option value="smoke">Smoked crystal</option><option value="rose">Rose crystal</option></select></div><div class="studio-field"><label for="studio-finish">Metal finish</label><select id="studio-finish"><option value="gold">Warm gold</option><option value="chrome">Polished chrome</option><option value="bronze">Antique bronze</option><option value="black">Midnight black</option></select></div></div><div class="studio-field"><label for="studio-temp">Light temperature</label><select id="studio-temp"><option value="warm">Warm white · 2700K</option><option value="neutral">Neutral · 4000K</option><option value="cool">Cool white · 5000K</option></select></div><div class="studio-field"><div class="studio-range-row"><label for="studio-size">Chandelier scale</label><output id="studio-size-value">38%</output></div><input id="studio-size" type="range" min="18" max="68" value="38"></div><div class="studio-step"><small>03 / YOUR FINISHING TOUCHES</small><h2 id="studio-style-value">Crystal cascade</h2><p class="studio-microcopy">Drag the chandelier in the room preview to position it. Adjust the scale until it feels right for your space.</p></div><button class="studio-action" id="studio-reset" type="button">Reset design options</button></aside><div class="studio-preview-panel"><div class="studio-preview-top"><small>YOUR ROOM · LIVE DESIGN PREVIEW</small><span>Personalise your composition</span></div><div class="studio-stage" id="studio-stage"><div class="studio-placeholder" id="studio-placeholder"><div class="studio-placeholder-mark">ZELLER</div><p>Your room will appear here. Upload a room photo to begin visualising your chandelier.</p></div><img class="studio-room" id="studio-room" alt="Your uploaded room" hidden><img class="studio-lamp" id="studio-lamp" alt="Custom chandelier preview" draggable="false" hidden><div class="studio-photo-note">DRAG TO REPOSITION · ZELLER DESIGN STUDY</div></div><div class="studio-preview-caption"><span>DESIGN PREVIEW · NOT TO SCALE</span><span id="studio-finish-value">Warm gold</span></div><div class="studio-actions"><button class="studio-action primary" id="studio-download" type="button">Download room preview</button><button class="studio-action" id="studio-request" type="button">Request this design</button></div><p class="studio-privacy">Your room photograph is processed in this browser for this preview. It is not uploaded to a server by this tool. This is a 2D concept visualisation; final chandelier dimensions, fitting and lighting effects should be confirmed with a ZELLER design consultant.</p></div></div></div></section>`,
 home:()=>`<div class="hero"><div class="bg hero-film">${film("hero")}</div><canvas id="sp"></canvas><span class="hero-caption">ZELLER · Celebrate You · A study in light</span><div class="tx"><span class="ey rv hero-kicker" style="color:var(--gold)">Indulge · Celebrate</span><h1 class="rv" style="margin-top:16px">${sp('Light worth')}<br>${sp('celebrating')}</h1><p class="rv" style="--dl:.5s">Hand-finished crystal chandeliers for the moments, and the rooms, that deserve to be remembered.</p><div class="rv" style="--dl:.7s"><a class="btn fill" href="#collections">Explore collections</a> &nbsp; <a class="btn" onclick="enq()">Private consultation</a></div></div><div class="sc">Scroll</div></div>
 <div class="mq"><div>${'<b style="font-weight:400">ZELLER</b><span>✦</span><b style="font-weight:400">CELEBRATE YOU</b><span>✦</span>'.repeat(10)}</div></div>
 <section class="film"><div class="film-media"><img class="film-fallback" src="${FILM_FALLBACK.interior}" alt="" aria-hidden="true" loading="eager" decoding="async" fetchpriority="high"><video muted loop playsinline preload="none" poster="${FILM_FALLBACK.interior}" data-priority="normal"><source src="${VIDEO.interior}" type="video/mp4"><source src="${VIDEO_BACKUP.interior}" type="video/mp4"></video></div><div class="film-copy"><div class="film-meta rv">An atmosphere of its own</div><h2 class="rv" style="max-width:700px">Some rooms are remembered for how they make you feel.</h2><p class="rv">A ZELLER chandelier is more than a finishing touch. It is the quiet centrepiece around which a room, a gathering and a memory take shape.</p><a class="btn rv" href="#projects">Discover the ZELLER world</a></div></section>
@@ -244,7 +298,7 @@ function flt(c){$('#app').innerHTML=R.collections(c);fx()}
 function sub(e){e.preventDefault();e.target.outerHTML='<div style="padding:30px 0"><h3>Thank you.</h3><p style="margin-top:10px">Prototype only: this form is not yet connected to a CRM.</p></div>'}
 function enq(p=''){mb.innerHTML=`<span class="ey">Zeller</span><h3 style="margin:8px 0 6px">${p?'Enquire about '+p:'Private consultation'}</h3><p style="font-size:.85rem;opacity:.7;margin-bottom:18px">Our consultants reply personally.</p>`+fm(p);md.classList.add('show')}
 md.onclick=e=>{if(e.target==md)md.classList.remove('show')};
-const NAV=[['Home','home','hero'],['Our Story','story','cover'],['Collections','collections','wide'],['Bespoke','bespoke','prism'],['Projects','projects','boxes'],['Craftsmanship','craft','hand'],['Journal','journal','quartz'],['Enquire','contact','flowers']];
+const NAV=[['Home','home','hero'],['Our Story','story','cover'],['Collections','collections','wide'],['Bespoke','bespoke','prism'],['Projects','projects','boxes'],['Craftsmanship','craft','hand'],['Journal','journal','quartz'],['Chandelier Studio','studio','prism'],['Enquire','contact','flowers']];
 dn.innerHTML=NAV.map((n,i)=>`<a href="#${n[1]}" style="--n:${i}" data-k="${n[2]}"><small>0${i+1}</small>${n[0]}</a>`).join('');
 pv.innerHTML=NAV.map(n=>`<i data-k="${n[2]}" style="--im:var(--${n[2]})"></i>`).join('');
 $$('#dn a').forEach(a=>{a.onmouseenter=()=>$$('#pv i').forEach(i=>i.classList.toggle('on',i.dataset.k==a.dataset.k));a.onclick=()=>dr(0)});
@@ -255,7 +309,7 @@ const px=()=>{const h=innerHeight;$$('[data-px]').forEach(e=>{const r=e.parentEl
 let ly=0;addEventListener('scroll',()=>{const y=scrollY;hd.classList.toggle('solid',y>60);hd.classList.toggle('hide',y>ly&&y>500);ly=y;px()},{passive:true});
 
 function spark(){const c=$('#sp');if(!c)return;const x=c.getContext('2d');let W,H;const rs=()=>{W=c.width=c.offsetWidth;H=c.height=c.offsetHeight};rs();addEventListener('resize',rs);const A=[...Array(70)].map(()=>({x:Math.random(),y:Math.random(),r:Math.random()*2.4+.4,s:Math.random()*.0004+.0001,p:Math.random()*6,g:Math.random()>.5}));(function d(t){if(!document.body.contains(c))return;x.clearRect(0,0,W,H);A.forEach(a=>{a.y-=a.s;if(a.y<0)a.y=1;const o=.25+.75*Math.abs(Math.sin(t/900+a.p));x.globalAlpha=o;x.fillStyle=a.g?'#E0A43C':'#E3DBD0';x.beginPath();x.arc(a.x*W,a.y*H,a.r,0,7);x.fill()});requestAnimationFrame(d)})(0)}
-let first=1;function render(){const h=location.hash.slice(1)||'home';$('#app').innerHTML=h.startsWith('piece-')?piece(h.slice(6)):(R[h]||R.home)();scrollTo(0,0);hd.classList.remove('hide');fx();spark();px();initMedia()}
+let first=1;function render(){const h=location.hash.slice(1)||'home';$('#app').innerHTML=h.startsWith('piece-')?piece(h.slice(6)):(R[h]||R.home)();scrollTo(0,0);hd.classList.remove('hide');fx();spark();px();initMedia();if(h==='studio'&&window.initStudio)window.initStudio()}
 function go(){if(first){first=0;render();setTimeout(()=>pl.classList.add('go'),1700);return}cv.innerHTML=STAR();cv.className='up';setTimeout(()=>{render();cv.className='out';setTimeout(()=>{cv.className=''},850)},750)}
 addEventListener('hashchange',go);go();
 
@@ -305,4 +359,5 @@ function initMedia(){
  });
 }
 initMedia();
-</script></body></html>
+</script><script src="assets/studio.js"></script>
+</body></html>
