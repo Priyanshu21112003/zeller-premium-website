@@ -301,6 +301,32 @@ section .section-intro{display:flex;justify-content:space-between;align-items:en
 @media(max-width:1020px){.lux-studio-workbench{grid-template-columns:1fr}.lux-studio-controls{display:grid;grid-template-columns:1fr 1fr}.lux-studio-control-heading,.lux-studio-control-actions,.lux-studio-footnote{grid-column:1/-1}.lux-studio-controls{gap:19px}.lux-studio-scene{height:68vw;min-height:440px;max-height:680px}}
 @media(max-width:640px){.lux-studio{padding-top:92px}.lux-studio-heading{grid-template-columns:1fr}.lux-studio-index{display:none}.lux-studio-controls{display:flex;padding:20px 16px}.lux-studio-products{grid-template-columns:repeat(2,minmax(0,1fr))}.lux-studio-scene{min-height:440px;height:115vw}.lux-studio-product-info{padding:10px}.lux-studio-product-info strong{font-size:16px}.lux-studio-control-actions{grid-template-columns:1fr}.lux-studio-topline{align-items:flex-start;flex-direction:column}}
 
+
+/* Photographic chandelier studio */
+.lux-studio-scene{position:relative;isolation:isolate;overflow:hidden;min-height:560px;aspect-ratio:4/3;background:radial-gradient(ellipse at 50% 38%,#40384b 0%,#211c2e 52%,#12101a 100%)}
+.lux-studio-room-photo{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;display:block}
+.lux-studio-light-aura{position:absolute;z-index:2;inset:-15%;pointer-events:none;background:radial-gradient(ellipse at 50% 47%,var(--studio-glow,rgba(255,190,105,.2)) 0%,transparent 52%);mix-blend-mode:screen;transition:background .25s ease}
+.lux-studio-product-photo{position:absolute;z-index:3;left:50%;top:44%;height:94%;width:auto;max-width:86%;object-fit:contain;display:block;user-select:none;-webkit-user-drag:none;touch-action:none;filter:drop-shadow(0 16px 28px rgba(0,0,0,.46));transition:filter .25s ease,transform .16s ease;cursor:grab}
+.lux-studio-scene.room-mode .lux-studio-product-photo{mix-blend-mode:screen;filter:drop-shadow(0 12px 20px rgba(0,0,0,.25)) drop-shadow(0 0 18px var(--studio-glow))}
+.lux-studio-scene.lifestyle-reference .lux-studio-product-photo{left:50%;top:50%;width:100%;height:100%;max-width:100%;object-fit:contain;mix-blend-mode:normal;filter:none;cursor:default}
+.lux-studio-scene-toolbar,.lux-studio-status,.lux-studio-reset-camera{z-index:5}
+.lux-studio-scene-toolbar{position:absolute;left:16px;top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.lux-studio-status{position:absolute;left:18px;bottom:18px;font-size:9px;letter-spacing:.2em;color:rgba(255,255,255,.7);text-shadow:0 1px 6px #000}
+.lux-studio-reset-camera{position:absolute;right:16px;bottom:14px}
+.lux-studio-product{min-width:0}
+.lux-studio-product img{width:100%;height:118px;object-fit:cover;background:#15121d}
+.lux-studio-product[data-model="aurelia"] img{object-fit:cover;object-position:center 34%}
+.lux-studio-product-info{display:flex;flex-direction:column;gap:4px}
+.lux-studio-room-note{font-size:11px;line-height:1.55;color:#d2ad7a;margin-top:10px}
+.lux-studio-upload.is-disabled{opacity:.45;cursor:not-allowed}
+.lux-studio-swatch:disabled{opacity:.35;filter:grayscale(1);cursor:not-allowed}
+.lux-studio-select:disabled{opacity:.4;cursor:not-allowed}
+.lux-studio-footnote{font-size:10px;line-height:1.65;color:rgba(227,219,208,.58)}
+.lux-studio-scene.room-mode{background:#1a1721}
+.lux-studio-scene.lifestyle-reference{background:#171421}
+@media(max-width:900px){.lux-studio-scene{min-height:420px}}
+@media(max-width:560px){.lux-studio-scene{min-height:390px}.lux-studio-product-photo{max-width:96%;height:90%}.lux-studio-product img{height:96px}}
+
 </style><link rel="preconnect" href="https://videos.pexels.com" crossorigin>
 <link rel="preload" as="image" href="assets/hero.jpg" fetchpriority="high">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
@@ -347,7 +373,83 @@ const head=(e,t,k,s='')=>`<div class="ph"><div class="bg" data-px><img class="vi
 const fm=(p='')=>`<form onsubmit="sub(event)"><input required placeholder="Full name"><input required type="email" placeholder="Email"><input placeholder="Phone / WhatsApp"><select><option>Residence</option><option>Hotel / hospitality</option><option>Restaurant / commercial</option><option>Gift / occasion</option></select><input placeholder="Piece of interest" value="${p}"><textarea rows="3" placeholder="Room size, ceiling height, timeline"></textarea><button class="btn fill" style="margin-top:12px">Send enquiry</button></form>`;
 const soc=`<div class="soc"><div class="im" style="--im:var(--cover)"><i></i></div><div style="background:var(--pur);color:var(--ivory)">Superior quality,<br>clarity &amp; purity</div><div class="im" style="--im:var(--prism)"><i></i></div><div style="background:var(--org);color:#fff">${STAR()}</div><div style="background:var(--sage);color:var(--pur)">Make us a part of your special moments</div><div class="im" style="--im:var(--flowers)"><i></i></div><div style="background:var(--lav);color:var(--deep)">celebRATE<br>you</div><div class="im" style="--im:var(--hand)"><i></i></div></div>`;
 const R={
-studio:()=>`<section class="lux-studio" id="studio-app"><div class="lux-studio-shell"><div class="lux-studio-topline"><span>THE ZELLER ATELIER · OBJECT CUSTOMISATION</span><a href="#collections">← Back to collections</a></div><div class="lux-studio-heading"><div><span class="ey" style="color:#c99a55;letter-spacing:.3em">A MORE PERSONAL KIND OF LIGHT</span><h1>Make it yours.<br><span>See every detail.</span></h1><p>Choose a chandelier design, refine its materials and explore the object in an interactive three-dimensional studio. Upload a photograph to create a room-view concept.</p></div><div class="lux-studio-index">01—04</div></div><div class="lux-studio-workbench"><div class="lux-studio-visual"><div class="lux-studio-scene" id="studio-scene"><img class="lux-studio-room-photo" id="studio-room-photo" alt="Uploaded room photograph" hidden><canvas id="studio-canvas" aria-label="Interactive three-dimensional chandelier preview"></canvas><div class="lux-studio-scene-toolbar"><span class="lux-studio-chip live">INTERACTIVE 3D</span><span class="lux-studio-chip">DRAG · ROTATE · ZOOM</span></div><div class="lux-studio-status" id="studio-status">PREPARING YOUR 3D OBJECT</div><button class="lux-studio-reset-camera" id="studio-reset-camera" type="button">Reset view ↗</button><div class="lux-studio-fallback" id="studio-fallback" hidden>This browser or device could not start the 3D preview. Try a recent Chrome or Safari version with hardware acceleration enabled.</div></div><div class="lux-studio-product-head"><small>THE DESIGN EDIT</small><span>Select an object to customise</span></div><div class="lux-studio-products"><button class="lux-studio-product active" type="button" data-model="cascata"><img src="assets/cover.jpg" alt="Cascata crystal chandelier inspiration"><span class="lux-studio-product-info"><small>01 · CRYSTAL</small><strong>Cascata</strong><span>Layered crystal silhouette</span></span></button><button class="lux-studio-product" type="button" data-model="regency"><img src="assets/card.jpg" alt="Regency chandelier inspiration"><span class="lux-studio-product-info"><small>02 · HERITAGE</small><strong>Regency</strong><span>Classic candle-arm form</span></span></button><button class="lux-studio-product" type="button" data-model="halo"><img src="assets/prism.jpg" alt="Halo chandelier inspiration"><span class="lux-studio-product-info"><small>03 · CONTEMPORARY</small><strong>Halo</strong><span>Architectural ring design</span></span></button><button class="lux-studio-product" type="button" data-model="botanica"><img src="assets/flowers.jpg" alt="Botanica chandelier inspiration"><span class="lux-studio-product-info"><small>04 · ORGANIC</small><strong>Botanica</strong><span>Branching glass composition</span></span></button></div></div><aside class="lux-studio-controls"><div class="lux-studio-control-heading"><small id="studio-model-eyebrow">THE CRYSTAL CASCADE</small><h2 id="studio-model-name">Cascata</h2><p id="studio-model-desc">A luminous, tiered composition of cut crystal and hand-finished metal.</p></div><div class="lux-studio-control-block"><div class="lux-studio-label-row"><label>Metal finish</label><span>01 / MATERIAL</span></div><div class="lux-studio-swatches"><button class="lux-studio-swatch active" type="button" data-metal="gold"><i style="background:linear-gradient(135deg,#f5d795,#a87833)"></i>Gold</button><button class="lux-studio-swatch" type="button" data-metal="chrome"><i style="background:linear-gradient(135deg,#f5f8fb,#718090)"></i>Chrome</button><button class="lux-studio-swatch" type="button" data-metal="bronze"><i style="background:linear-gradient(135deg,#c99a69,#67402c)"></i>Bronze</button><button class="lux-studio-swatch" type="button" data-metal="black"><i style="background:linear-gradient(135deg,#77747c,#1c1b20)"></i>Black</button></div></div><div class="lux-studio-control-block"><div class="lux-studio-label-row"><label>Crystal tone</label><span>02 / GLASS</span></div><div class="lux-studio-swatches"><button class="lux-studio-swatch active" type="button" data-crystal="clear"><i style="background:linear-gradient(135deg,#fff,#9fb9cf)"></i>Clear</button><button class="lux-studio-swatch" type="button" data-crystal="champagne"><i style="background:linear-gradient(135deg,#fff0c5,#b78a4d)"></i>Champagne</button><button class="lux-studio-swatch" type="button" data-crystal="smoke"><i style="background:linear-gradient(135deg,#d5d9e4,#5d6678)"></i>Smoked</button><button class="lux-studio-swatch" type="button" data-crystal="rose"><i style="background:linear-gradient(135deg,#ffe3ec,#bd8a9d)"></i>Rose</button></div></div><div class="lux-studio-control-block"><div class="lux-studio-label-row"><label for="studio-temperature">Illumination</label><span>03 / LIGHT</span></div><select class="lux-studio-select" id="studio-temperature"><option value="warm">Warm white · 2700K</option><option value="neutral">Neutral white · 4000K</option><option value="cool">Cool white · 5000K</option></select></div><div class="lux-studio-control-block"><div class="lux-studio-label-row"><label for="studio-scale">Visual scale</label><span id="studio-scale-value">100%</span></div><input id="studio-scale" type="range" min="65" max="140" value="100"></div><div class="lux-studio-control-block"><div class="lux-studio-label-row"><label for="studio-position-x">Room placement</label><span>04 / POSITION</span></div><input id="studio-position-x" type="range" min="15" max="85" value="50" aria-label="Horizontal room placement"><input id="studio-position-y" type="range" min="15" max="85" value="50" aria-label="Vertical room placement"><p class="lux-studio-footnote">Position and scale controls are for concept composition. Use the 3D viewer to orbit the chandelier and inspect the form from different angles.</p></div><div class="lux-studio-control-block"><div class="lux-studio-label-row"><label>See it in your room</label><span>OPTIONAL</span></div><label class="lux-studio-upload" for="studio-room-upload"><input id="studio-room-upload" type="file" accept="image/jpeg,image/png,image/webp"><span><strong>Upload a room photograph</strong><span>JPG, PNG or WEBP · up to 18 MB</span></span><em>CHOOSE FILE +</em></label><button class="lux-studio-link-button" type="button" id="studio-clear-room">Remove room photograph</button></div><div class="lux-studio-control-actions"><button class="lux-studio-action primary" id="studio-request" type="button">Request this design</button><button class="lux-studio-action" id="studio-download" type="button">Export preview</button></div><p class="lux-studio-footnote">The interactive model is a design study. It does not represent an approved production SKU or guarantee exact dimensions, weight, crystal count or installation details.</p></aside></div><p class="lux-studio-disclaimer">DESIGN NOTE · Final ZELLER product visualisations should be connected to approved product photography and supplier/manufacturer 3D models (GLB/GLTF/CAD exports). The room upload stays in the browser for this prototype preview.</p></div></section>`,
+studio:()=>`<section class="lux-studio" id="studio-app">
+  <div class="lux-studio-shell">
+    <div class="lux-studio-topline"><span>THE ZELLER ATELIER · PRODUCT CUSTOMISATION</span><a href="#collections">← Back to collections</a></div>
+    <div class="lux-studio-heading"><div>
+      <span class="ey" style="color:#c99a55;letter-spacing:.3em">A MORE PERSONAL KIND OF LIGHT</span>
+      <h1>Choose your chandelier.<br><span>Make it yours.</span></h1>
+      <p>Explore the supplied chandelier references, preview real product photography, refine the finish and crystal tone, then position the design in your own room.</p>
+    </div><div class="lux-studio-index">01—03</div></div>
+    <div class="lux-studio-workbench">
+      <div class="lux-studio-visual">
+        <div class="lux-studio-scene" id="studio-scene">
+          <img class="lux-studio-room-photo" id="studio-room-photo" alt="Your uploaded room photograph" hidden>
+          <div class="lux-studio-light-aura" aria-hidden="true"></div>
+          <img class="lux-studio-product-photo" id="studio-product-photo" src="assets/studio/catalogue/regency-crystal.webp" alt="Regency chandelier product photograph" draggable="false">
+          <div class="lux-studio-scene-toolbar"><span class="lux-studio-chip live">PRODUCT PHOTO PREVIEW</span><span class="lux-studio-chip">DRAG · SCALE · ADJUST ANGLE</span></div>
+          <div class="lux-studio-status" id="studio-status">LOADING PRODUCT PHOTOGRAPH</div>
+          <button class="lux-studio-reset-camera" id="studio-reset-camera" type="button">Reset placement ↗</button>
+        </div>
+        <div class="lux-studio-product-head"><small>THE PRODUCT EDIT</small><span>Choose a real reference design</span></div>
+        <div class="lux-studio-products">
+          <button class="lux-studio-product" type="button" data-model="aurelia">
+            <img src="assets/studio/catalogue/aurelia-room-reference.webp" alt="Classic chandelier installed in a luxury room">
+            <span class="lux-studio-product-info"><small>01 · ROOM REFERENCE</small><strong>Classic Room</strong><span>Installed chandelier reference</span></span>
+          </button>
+          <button class="lux-studio-product active" type="button" data-model="regency">
+            <img src="assets/studio/catalogue/regency-crystal.webp" alt="Ornate gold crystal chandelier product photograph">
+            <span class="lux-studio-product-info"><small>02 · ORNATE CRYSTAL</small><strong>Regency</strong><span>Gold arms · crystal drops</span></span>
+          </button>
+          <button class="lux-studio-product" type="button" data-model="empire">
+            <img src="assets/studio/catalogue/empire-cascade.webp" alt="Tall cascading crystal chandelier product photograph">
+            <span class="lux-studio-product-info"><small>03 · CASCADE</small><strong>Empire Cascade</strong><span>Layered crystal silhouette</span></span>
+          </button>
+        </div>
+      </div>
+      <aside class="lux-studio-controls">
+        <div class="lux-studio-control-heading"><small id="studio-model-eyebrow">THE ORNATE CRYSTAL CHANDELIER</small><h2 id="studio-model-name">Regency</h2><p id="studio-model-desc">An ornate gold chandelier with candle lights, fine crystal drops and a traditional silhouette.</p></div>
+        <div class="lux-studio-control-block">
+          <div class="lux-studio-label-row"><label>Metal finish</label><span>01 / MATERIAL</span></div>
+          <div class="lux-studio-swatches">
+            <button class="lux-studio-swatch active" type="button" data-metal="gold"><i style="background:linear-gradient(135deg,#f5d795,#a87833)"></i>Gold</button>
+            <button class="lux-studio-swatch" type="button" data-metal="chrome"><i style="background:linear-gradient(135deg,#f5f8fb,#718090)"></i>Chrome</button>
+            <button class="lux-studio-swatch" type="button" data-metal="bronze"><i style="background:linear-gradient(135deg,#c99a69,#67402c)"></i>Bronze</button>
+            <button class="lux-studio-swatch" type="button" data-metal="black"><i style="background:linear-gradient(135deg,#77747c,#1c1b20)"></i>Black</button>
+          </div>
+        </div>
+        <div class="lux-studio-control-block">
+          <div class="lux-studio-label-row"><label>Crystal tone</label><span>02 / GLASS</span></div>
+          <div class="lux-studio-swatches">
+            <button class="lux-studio-swatch active" type="button" data-crystal="clear"><i style="background:linear-gradient(135deg,#fff,#9fb9cf)"></i>Clear</button>
+            <button class="lux-studio-swatch" type="button" data-crystal="champagne"><i style="background:linear-gradient(135deg,#fff0c5,#b78a4d)"></i>Champagne</button>
+            <button class="lux-studio-swatch" type="button" data-crystal="smoke"><i style="background:linear-gradient(135deg,#d5d9e4,#5d6678)"></i>Smoked</button>
+            <button class="lux-studio-swatch" type="button" data-crystal="rose"><i style="background:linear-gradient(135deg,#ffe3ec,#bd8a9d)"></i>Rose</button>
+          </div>
+        </div>
+        <p class="lux-studio-footnote" id="studio-colour-note" hidden>This reference is supplied as a complete room photograph, so its chandelier cannot be separated for an accurate material recolour. Choose Regency or Empire Cascade for the isolated product preview.</p>
+        <div class="lux-studio-control-block"><div class="lux-studio-label-row"><label for="studio-temperature">Illumination</label><span>03 / LIGHT</span></div>
+          <select class="lux-studio-select" id="studio-temperature"><option value="warm">Warm white · 2700K</option><option value="neutral">Neutral white · 4000K</option><option value="cool">Cool white · 5000K</option></select>
+        </div>
+        <div class="lux-studio-control-block"><div class="lux-studio-label-row"><label for="studio-scale">Chandelier scale</label><span id="studio-scale-value">100%</span></div><input id="studio-scale" type="range" min="65" max="140" value="100"></div>
+        <div class="lux-studio-control-block"><div class="lux-studio-label-row"><label for="studio-angle">Perspective angle</label><span id="studio-angle-value">0°</span></div><input id="studio-angle" type="range" min="-18" max="18" value="0"></div>
+        <div class="lux-studio-control-block"><div class="lux-studio-label-row"><label>Room placement</label><span>04 / POSITION</span></div>
+          <input id="studio-position-x" type="range" min="8" max="92" value="50" aria-label="Horizontal chandelier placement">
+          <input id="studio-position-y" type="range" min="8" max="92" value="44" aria-label="Vertical chandelier placement">
+          <p class="lux-studio-footnote">Upload a room photo to drag the chandelier into position. Fine-tune its size and perspective with the controls above.</p>
+        </div>
+        <div class="lux-studio-control-block"><div class="lux-studio-label-row"><label>See it in your room</label><span>OPTIONAL</span></div>
+          <label class="lux-studio-upload" for="studio-room-upload"><input id="studio-room-upload" type="file" accept="image/jpeg,image/png,image/webp"><span><strong>Upload a room photograph</strong><span>JPG, PNG or WEBP · up to 18 MB</span></span><em>CHOOSE FILE +</em></label>
+          <p class="lux-studio-room-note" id="studio-room-note" hidden>Classic Room is an installed-room reference, not an isolated product image. Select Regency or Empire Cascade to place a chandelier over your own room photo.</p>
+          <button class="lux-studio-link-button" type="button" id="studio-clear-room">Remove room photograph</button>
+        </div>
+        <div class="lux-studio-control-actions"><button class="lux-studio-action primary" id="studio-request" type="button">Request this design</button><button class="lux-studio-action" id="studio-download" type="button">Export room preview</button></div>
+        <p class="lux-studio-footnote">This preview uses the supplied product photographs with a 2.5D perspective treatment. It is not a full 360° product model. Actual 3D orbit and exact material replacement require approved ZELLER GLB/GLTF product models.</p>
+      </aside>
+    </div>
+    <p class="lux-studio-disclaimer">PRODUCT NOTE · These are user-supplied visual references, not confirmed ZELLER catalogue SKUs. Final dimensions, finishes, crystal specifications and installation details should be confirmed with the ZELLER team.</p>
+  </div>
+</section>`,
 home:()=>`<div class="hero"><div class="bg hero-film">${film("hero")}</div><canvas id="sp"></canvas><span class="hero-caption">ZELLER · Celebrate You · A study in light</span><div class="tx"><span class="ey rv hero-kicker" style="color:var(--gold)">Indulge · Celebrate</span><h1 class="rv" style="margin-top:16px">${sp('Light worth')}<br>${sp('celebrating')}</h1><p class="rv" style="--dl:.5s">Hand-finished crystal chandeliers for the moments, and the rooms, that deserve to be remembered.</p><div class="rv" style="--dl:.7s"><a class="btn fill" href="#collections">Explore collections</a> &nbsp; <a class="btn" onclick="enq()">Private consultation</a></div></div><div class="sc">Scroll</div></div>
 <div class="mq"><div>${'<b style="font-weight:400">ZELLER</b><span>✦</span><b style="font-weight:400">CELEBRATE YOU</b><span>✦</span>'.repeat(10)}</div></div>
 <section class="film"><div class="film-media"><img class="film-fallback" src="${FILM_FALLBACK.interior}" alt="" aria-hidden="true" loading="eager" decoding="async" fetchpriority="high"><video muted loop playsinline preload="none" poster="${FILM_FALLBACK.interior}" data-priority="normal"><source src="${VIDEO.interior}" type="video/mp4"><source src="${VIDEO_BACKUP.interior}" type="video/mp4"></video></div><div class="film-copy"><div class="film-meta rv">An atmosphere of its own</div><h2 class="rv" style="max-width:700px">Some rooms are remembered for how they make you feel.</h2><p class="rv">A ZELLER chandelier is more than a finishing touch. It is the quiet centrepiece around which a room, a gathering and a memory take shape.</p><a class="btn rv" href="#projects">Discover the ZELLER world</a></div></section>
